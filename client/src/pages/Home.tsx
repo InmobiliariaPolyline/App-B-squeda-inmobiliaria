@@ -140,7 +140,7 @@ export default function Home() {
       minArea: minArea ? parseFloat(minArea) : undefined,
       maxArea: maxArea ? parseFloat(maxArea) : undefined,
       amenities: selectedAmenities.length > 0 ? selectedAmenities : undefined,
-      limit: 50000,
+      limit: visibleCount,
     },
     {
       enabled: isAuthenticated,
@@ -957,16 +957,16 @@ export default function Home() {
                 </Card>
               ))}
             </div>
-            {searchQuery.data.properties.length > visibleCount && (
+            {searchQuery.data.properties.length >= visibleCount && (
               <div className="mt-4 flex flex-col items-center gap-2">
                 <div className="text-sm text-muted-foreground">
-                  Mostrando {Math.min(visibleCount, searchQuery.data.properties.length)} de {searchQuery.data.properties.length} propiedades
+                  Mostrando {visibleCount} de {searchQuery.data.properties.length} propiedades
                 </div>
                 <Button
                   variant="outline"
                   onClick={() => setVisibleCount(prev => prev + 100)}
                 >
-                  Ver más
+                  Cargar 100 más
                 </Button>
               </div>
             )}
