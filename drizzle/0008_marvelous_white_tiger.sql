@@ -1,1 +1,0 @@
-ALTER TABLE `properties` MODIFY COLUMN `district` varchar(100);

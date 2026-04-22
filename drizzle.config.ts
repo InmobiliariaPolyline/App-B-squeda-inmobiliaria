@@ -1,15 +1,10 @@
 import { defineConfig } from "drizzle-kit";
-
-const connectionString = process.env.DATABASE_URL;
-if (!connectionString) {
-  throw new Error("DATABASE_URL is required to run drizzle commands");
-}
-
 export default defineConfig({
   schema: "./drizzle/schema.ts",
   out: "./drizzle",
-  dialect: "mysql",
+  dialect: "postgresql",
   dbCredentials: {
-    url: connectionString,
+    // Pon tu URL de Supabase AQUÍ entre las comillas (no olvides tu contraseña real)
+    url:"postgresql://postgres.djwdhhhegtgyoycdnjgd:Kirito1212006@aws-1-us-east-2.pooler.supabase.com:5432/postgres",
   },
 });

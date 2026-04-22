@@ -1,1 +1,0 @@
-ALTER TABLE `properties` ADD `publishedAt` timestamp NULL DEFAULT NULL;
